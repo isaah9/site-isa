@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Músicas | Isabely Costa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #021b3a, #053b7a, #0b6bcb);
+      min-height:100vh;
+      overflow-x:hidden;
+      color:white;
+    }
+
+    .overlay{
+      position:fixed;
+      width:100%;
+      height:100%;
+      background: rgba(0,0,0,0.35);
+      top:0;
+      left:0;
+    }
+
+    .navbar{
+      position:relative;
+      z-index:10;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .btn-back{
+      text-decoration:none;
+      background:#3db4ff;
+      color:white;
+      padding:12px 25px;
+      border-radius:30px;
+      transition:0.3s;
+      font-weight:600;
+    }
+
+    .btn-back:hover{
+      transform:scale(1.05);
+      background:#62c7ff;
+    }
+
+    .music-page{
+      position:relative;
+      z-index:2;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:80vh;
+      padding:40px;
+    }
+
+    .music-container{
+      width:100%;
+      max-width:1000px;
+      text-align:center;
+    }
+
+    .music-container h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .music-container p{
+      font-size:18px;
+      margin-bottom:50px;
+      color:#d8ecff;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(10px);
+      padding:35px;
+      border-radius:25px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.2);
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .card h2{
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    .card p{
+      font-size:15px;
+    }
+
+    /* PLAYER */
+
+    .player{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:20px;
+    }
+
+    .player button{
+      width:65px;
+      height:65px;
+      border:none;
+      border-radius:50%;
+      font-size:24px;
+      cursor:pointer;
+      background:#00c3ff;
+      color:white;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(0,195,255,0.4);
+    }
+
+    .player button:hover{
+      transform:scale(1.1);
+      background:#59d8ff;
+    }
+
+    .music-name{
+      margin-top:25px;
+      font-size:22px;
+      font-weight:600;
+      color:#bfe9ff;
+    }
+
+    @media(max-width:700px){
+
+      .music-container h1{
+        font-size:40px;
+      }
+
+      .player{
+        flex-wrap:wrap;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <audio id="musica"></audio>
+
+  <div class="overlay"></div>
+
+  <nav class="navbar">
+
+    <h1 class="logo">
+      Isabely Costa
+    </h1>
+
+    <a href="index.html" class="btn-back">
+      Voltar
+    </a>
+
+  </nav>
+
+  <section class="music-page">
+
+    <div class="music-container">
+
+      <h1>🎧 Meu Mundo Musical</h1>
+
+      <p>
+        A música faz parte da minha rotina e me inspira todos os dias 💙
+      </p>
+
+      <div class="cards">
+
+        <div class="card">
+
+          <h2>🎵 Música</h2>
+
+          <p>
+            Gosto de músicas animadas, alegres e cheias de energia.
+          </p>
+
+        </div>
+
+        <div class="card">
+
+          <h2>💙 Relaxar</h2>
+
+          <p>
+            Músicas calmas me ajudam a relaxar e faz parte do meu dia a dia.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- PLAYER -->
+      <div class="player">
+
+        <button id="prev">⏮</button>
+
+        <button id="play">▶</button>
+
+        <button id="next">⏭</button>
+
+      </div>
+
+      <div class="music-name" id="music-name">
+        Tocando: Hungria
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+
+    const musicas = [
+      {
+        nome: "Não Troco",
+        arquivo: "hungria.mp3"
+      },
+
+      {
+        nome: "Nosso Plano",
+        arquivo: "mymu.mp3"
+      },
+
+      {
+        nome: "Zorro do asfalto",
+        arquivo: "zo.mp3"
+      }
+    ];
+
+    let index = 0;
+    let tocando = false;
+
+    const audio = document.getElementById("musica");
+    const playBtn = document.getElementById("play");
+    const nextBtn = document.getElementById("next");
+    const prevBtn = document.getElementById("prev");
+    const musicName = document.getElementById("music-name");
+
+    function carregarMusica(){
+      audio.src = musicas[index].arquivo;
+      musicName.innerHTML = "Tocando: " + musicas[index].nome;
+    }
+
+    carregarMusica();
+
+    playBtn.addEventListener("click", () => {
+
+      if(!tocando){
+        audio.play();
+        playBtn.innerHTML = "❚❚";
+        tocando = true;
+      }
+
+      else{
+        audio.pause();
+        playBtn.innerHTML = "▶";
+        tocando = false;
+      }
+
+    });
+
+    nextBtn.addEventListener("click", () => {
+
+      index++;
+
+      if(index >= musicas.length){
+        index = 0;
+      }
+
+      carregarMusica();
+
+      audio.play();
+
+      playBtn.innerHTML = "❚❚";
+
+      tocando = true;
+
+    });
+
+    prevBtn.addEventListener("click", () => {
+
+      index--;
+
+      if(index < 0){
+        index = musicas.length - 1;
+      }
+
+      carregarMusica();
+
+      audio.play();
+
+      playBtn.innerHTML = "❚❚";
+
+      tocando = true;
+
+    });
+
+    audio.addEventListener("ended", () => {
+
+      index++;
+
+      if(index >= musicas.length){
+        index = 0;
+      }
+
+      carregarMusica();
+
+      audio.play();
+
+    });
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Filmes | Isabely Costa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:linear-gradient(135deg,#021b3a,#0a4fa3,#1a8fff);
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+    }
+
+    .container{
+      max-width:1000px;
+      width:100%;
+      text-align:center;
+    }
+
+    h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    p{
+      color:#d7eeff;
+      margin-bottom:40px;
+      font-size:18px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.1);
+      padding:30px;
+      border-radius:25px;
+      backdrop-filter:blur(10px);
+      transition:0.4s;
+      text-decoration:none;
+      color:white;
+      display:block;
+    }
+
+    .card:hover{
+      transform:translateY(-10px) scale(1.03);
+      background:rgba(255,255,255,0.18);
+      box-shadow:0 0 20px rgba(0,180,255,0.4);
+    }
+
+    .card h2{
+      margin-bottom:15px;
+      color:#8ed8ff;
+    }
+
+    .btn{
+      display:inline-block;
+      margin-top:40px;
+      text-decoration:none;
+      background:#3db4ff;
+      color:white;
+      padding:14px 30px;
+      border-radius:30px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:#62c7ff;
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🎬 Meus Filmes Favoritos</h1>
+
+    <p>
+      Filmes que eu gosto e me divertem 💙
+    </p>
+
+    <div class="cards">
+
+      <!-- CARD CLICÁVEL -->
+      <a 
+        href="https://www.google.com/search?q=Lilo+e+Stitch+filme"
+        target="_blank"
+        class="card"
+      >
+
+        <h2>💙 Lilo & Stitch</h2>
+
+        <p>
+          Clique para pesquisar o filme no Google.
+        </p>
+
+      </a>
+
+    </div>
+
+    <a href="index.html" class="btn">
+      ⬅ Voltar
+    </a>
+
+  </div>
+
+</body>
+
+</html>

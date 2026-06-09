@@ -1,0 +1,427 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+
+    /* FUNDO COM SUA IMAGEM */
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.65),
+        rgba(0,0,0,0.7)
+    ),
+    url('stitch.webp');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* OVERLAY */
+
+.overlay{
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(2px);
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+.navbar{
+    width: 100%;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.logo{
+    font-size: 32px;
+    font-weight: 800;
+    color: #73d2ff;
+}
+
+.menu{
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.menu a{
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover{
+    color: #73d2ff;
+}
+
+/* BOTÃO */
+
+.btn-nav{
+    padding: 12px 28px;
+    background: linear-gradient(45deg,#00b4ff,#0077ff);
+    border-radius: 40px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-nav:hover{
+    transform: scale(1.05);
+}
+
+/* HERO */
+
+.hero{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 10%;
+    text-align: center;
+}
+
+.hero-content{
+    max-width: 850px;
+}
+
+.tag{
+    background: rgba(115,210,255,0.2);
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: #73d2ff;
+}
+
+.hero h2{
+    font-size: 85px;
+    margin: 30px 0;
+    line-height: 1.1;
+}
+
+.hero span{
+    color: #73d2ff;
+}
+
+.hero p{
+    font-size: 22px;
+    line-height: 1.8;
+    color: #e0f4ff;
+}
+
+/* BOTÕES HERO */
+
+.buttons{
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-primary{
+    padding: 16px 40px;
+    background: linear-gradient(45deg,#00b4ff,#0077ff);
+    border-radius: 40px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover{
+    transform: translateY(-5px);
+}
+
+.btn-secondary{
+    padding: 16px 40px;
+    border: 2px solid #73d2ff;
+    border-radius: 40px;
+    text-decoration: none;
+    color: #73d2ff;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover{
+    background: #73d2ff;
+    color: black;
+}
+
+/* SECTIONS */
+
+.cards-section{
+    width: 85%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+    gap: 30px;
+    padding-bottom: 100px;
+}
+
+/* CARDS */
+
+.card{
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 40px;
+    transition: 0.4s;
+}
+
+.card:hover{
+    transform: translateY(-10px) scale(1.02);
+    background: rgba(255,255,255,0.12);
+}
+
+.icon{
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.card h2{
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #73d2ff;
+}
+
+.card p{
+    line-height: 1.9;
+    color: #e4f5ff;
+}
+
+/* HOBBIES */
+
+.hobbies{
+    width: 90%;
+    margin: auto;
+    padding-bottom: 100px;
+    text-align: center;
+}
+
+.hobbies h1{
+    font-size: 60px;
+    margin-bottom: 50px;
+}
+
+.hobbies-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 30px;
+}
+
+.hobbie-card{
+    background: rgba(255,255,255,0.08);
+    padding: 40px;
+    border-radius: 30px;
+    transition: 0.5s;
+    backdrop-filter: blur(10px);
+}
+
+.hobbie-card:hover{
+    transform: rotate(-3deg) scale(1.05);
+    background: rgba(0,180,255,0.2);
+}
+
+.hobbie-card img{
+    width: 80px;
+    margin-bottom: 20px;
+    animation: flutuar 3s infinite ease-in-out;
+}
+
+.hobbie-card h2{
+    margin-bottom: 15px;
+    color: #73d2ff;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes flutuar{
+
+    0%{
+        transform: translateY(0);
+    }
+
+    50%{
+        transform: translateY(-15px);
+    }
+
+    100%{
+        transform: translateY(0);
+    }
+
+}
+
+/* MÚSICA */
+
+.music-section{
+    width: 85%;
+    margin: auto;
+    padding-bottom: 100px;
+}
+
+.music-card{
+    background: rgba(255,255,255,0.08);
+    border-radius: 35px;
+    padding: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    backdrop-filter: blur(10px);
+}
+
+.music-left h1{
+    font-size: 50px;
+    margin-bottom: 20px;
+    color: #73d2ff;
+}
+
+.music-left p{
+    max-width: 500px;
+    line-height: 1.8;
+}
+
+/* BARRAS */
+
+.music-right{
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    height: 120px;
+}
+
+.bar{
+    width: 18px;
+    background: #73d2ff;
+    border-radius: 20px;
+    animation: music 1s infinite alternate;
+}
+
+.bar:nth-child(1){
+    height: 50px;
+}
+
+.bar:nth-child(2){
+    height: 90px;
+    animation-delay: 0.2s;
+}
+
+.bar:nth-child(3){
+    height: 120px;
+    animation-delay: 0.4s;
+}
+
+.bar:nth-child(4){
+    height: 70px;
+    animation-delay: 0.6s;
+}
+
+.bar:nth-child(5){
+    height: 100px;
+    animation-delay: 0.8s;
+}
+
+@keyframes music{
+
+    from{
+        transform: scaleY(0.6);
+    }
+
+    to{
+        transform: scaleY(1.1);
+    }
+
+}
+
+/* FUTURO */
+
+.future{
+    width: 85%;
+    margin: auto;
+    text-align: center;
+    padding-bottom: 100px;
+}
+
+.future h1{
+    font-size: 60px;
+    margin-bottom: 25px;
+    color: #73d2ff;
+}
+
+.future p{
+    font-size: 22px;
+    max-width: 900px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer{
+    text-align: center;
+    padding: 50px;
+    background: rgba(0,0,0,0.5);
+}
+
+footer h2{
+    color: #73d2ff;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width: 900px){
+
+    .navbar{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .menu{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h2{
+        font-size: 50px;
+    }
+
+    .buttons{
+        flex-direction: column;
+    }
+
+    .hobbies h1,
+    .future h1,
+    .music-left h1{
+        font-size: 40px;
+    }
+
+}
+
+.hobbie-link{
+    text-decoration: none;
+    color: white;
+}
